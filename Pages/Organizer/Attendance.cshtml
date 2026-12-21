@@ -1,6 +1,8 @@
 @page
 @model CampusEvents.Pages.Organizer.AttendanceModel
-@{ ViewData["Title"] = "Attendance"; }
+@{ 
+    ViewData["Title"] = "Attendance"; 
+}
 
 <a asp-page="/Organizer/Events/Index" class="small">&larr; Back to events</a>
 <h1 class="h3 mt-2">Attendance: @Model.Event.Title</h1>
@@ -14,9 +16,19 @@ else
 {
     <div class="table-responsive">
     <table class="table bg-white shadow-sm">
-        <thead class="table-light"><tr><th>#</th><th>Student</th><th>Email</th><th>Current</th><th class="text-end">Mark as</th></tr></thead>
+        <thead class="table-light">
+            <tr>
+                <th>#</th>
+                <th>Student</th>
+                <th>Email</th>
+                <th>Current</th>
+                <th class="text-end">Mark as</th>
+            </tr>
+        </thead>
         <tbody>
-        @{ var n = 1; }
+        @{ 
+            var n = 1; 
+        }
         @foreach (var r in Model.Registrations)
         {
             <tr>
@@ -24,9 +36,15 @@ else
                 <td>@r.StudentName</td>
                 <td>@r.StudentEmail</td>
                 <td>
-                    @if (r.Attendance == AttendanceStatus.Attended) { <span class="badge bg-success">Attended</span> }
-                    else if (r.Attendance == AttendanceStatus.Absent) { <span class="badge bg-warning text-dark">Absent</span> }
-                    else { <span class="text-muted">Not recorded</span> }
+                    @if (r.Attendance == AttendanceStatus.Attended) { 
+                        <span class="badge bg-success">Attended</span> 
+                    }
+                    else if (r.Attendance == AttendanceStatus.Absent) { 
+                        <span class="badge bg-warning text-dark">Absent</span> 
+                    }
+                    else { 
+                        <span class="text-muted">Not recorded</span> 
+                    }
                 </td>
                 <td class="text-end">
                     <form method="post" class="d-inline-flex gap-1">
