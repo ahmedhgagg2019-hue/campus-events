@@ -1,6 +1,8 @@
 @page
 @model CampusEvents.Pages.Organizer.Events.IndexModel
-@{ ViewData["Title"] = "Manage events"; }
+@{ 
+    ViewData["Title"] = "Manage events"; 
+}
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">@(User.IsInRole(Roles.Admin) ? "All events" : "My events")</h1>
@@ -16,7 +18,13 @@ else
     <div class="table-responsive">
     <table class="table table-hover bg-white shadow-sm">
         <thead class="table-light">
-            <tr><th>Title</th><th>Date</th><th>Registered / Capacity</th><th>Status</th><th class="text-end">Actions</th></tr>
+            <tr>
+                <th>Title</th>
+                <th>Date</th>
+                <th>Registered / Capacity</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
         </thead>
         <tbody>
         @foreach (var e in Model.Events)
