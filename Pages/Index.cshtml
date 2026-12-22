@@ -16,6 +16,22 @@
     </form>
 </section>
 
+@{
+    var featured = Model.Upcoming.FirstOrDefault(e => e.IsRegistrationOpen);
+}
+@if (featured != null)
+{
+    <div class="card shadow-sm mb-4 border-warning">
+        <div class="card-body p-4">
+            <span class="badge bg-warning text-dark mb-2">Featured</span>
+            <h2 class="h4">@featured.Title</h2>
+            <p class="text-muted">@featured.StartDate.ToString("dd MMM yyyy HH:mm") · @featured.Venue</p>
+            <p>@featured.Description</p>
+            <a class="btn btn-primary" asp-page="/Events/Details" asp-route-id="@featured.Id">View details</a>
+        </div>
+    </div>
+}
+
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="h4 mb-0">Upcoming events</h2>
     <a asp-page="/Events/Index">See all &rarr;</a>
@@ -26,7 +42,7 @@
     <div class="alert alert-info">No upcoming events yet. Please check back soon.</div>
 }
 <div class="row g-4">
-    @foreach (var e in Model.Upcoming)
+    @foreach (var e in Model.Upcoming.Where(x => x != featured))
     {
         <div class="col-sm-6 col-lg-4"><partial name="_EventCard" model="e" /></div>
     }

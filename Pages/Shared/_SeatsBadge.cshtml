@@ -3,6 +3,10 @@
 {
     <span class="badge bg-secondary">Cancelled</span>
 }
+else if (Model.StartDate <= DateTime.Now)
+{
+    <span class="badge bg-dark">Ended</span>
+}
 else if (Model.SeatsLeft == 0)
 {
     <span class="badge bg-danger">Full</span>

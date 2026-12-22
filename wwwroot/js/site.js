@@ -6,8 +6,7 @@ document.addEventListener('click', function (e) {
 
 // auto-hide success alerts after 5 seconds
 setTimeout(function () {
-    document.querySelectorAll('.alert-success').forEach(function (a) {
-        bootstrap.Alert.getOrCreateInstance(a).close();
+    document.querySelectorAll('.alert-success.alert-dismissible').forEach(function (a) {        bootstrap.Alert.getOrCreateInstance(a).close();
     });
 }, 5000);
 
