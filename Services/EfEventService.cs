@@ -120,6 +120,7 @@ public class EfEventService(AppDbContext db) : IEventService
         else
         {
             if (!CanEdit(ev, organizerId, isAdmin)) return (false, "You are not allowed to edit this event.", 0);
+                        if (ev.Status == EventStatus.Cancelled) return (false, "A cancelled event cannot be edited.", ev.Id);
             var error = EventRules.CapacityError(ev, i.Capacity, Confirmed(ev.Id));
             if (error != null) return (false, error, ev.Id);
         }
@@ -151,6 +152,7 @@ public class EfEventService(AppDbContext db) : IEventService
             .FirstOrDefault(x => x.Id == registrationId && x.Status == RegistrationStatus.Confirmed);
         if (r == null) return (false, "Only registered participants can be marked.");
         if (!CanEdit(r.Event!, userId, isAdmin)) return (false, "You are not allowed to record attendance for this event.");
+        if (r.Event!.Status == EventStatus.Cancelled) return (false, "Attendance cannot be recorded for a cancelled event."); 
 
         r.Attendance ??= new Attendance();
         r.Attendance.AttendanceStatus = status;
