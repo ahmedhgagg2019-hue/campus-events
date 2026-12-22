@@ -8,7 +8,7 @@ public class UsersModel : PageModel
     private readonly IAccountService _accounts;
     public UsersModel(IAccountService accounts) => _accounts = accounts;
 
-    public List<AppUser> Users { get; set; } = new();
+    public List<ApplicationUser> Users { get; set; } = new();
 
     public async Task OnGetAsync() => Users = await _accounts.GetUsersAsync();
 

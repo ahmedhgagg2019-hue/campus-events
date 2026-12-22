@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Identity;
 
 namespace CampusEvents.Models;
 
@@ -21,38 +22,33 @@ public class Category
     [StringLength(250)] public string? Description { get; set; }
 }
 
-// BACKEND: this becomes ApplicationUser : IdentityUser (FullName, Phone, ...). Role comes from Identity roles.
-public class AppUser
+public class ApplicationUser : IdentityUser
 {
-    public string Id { get; set; } = Guid.NewGuid().ToString();
-    public string FullName { get; set; } = "";
-    public string Email { get; set; } = "";
-    public string PasswordHash { get; set; } = "";
-    public string? Phone { get; set; }
-    public string Role { get; set; } = Roles.Student;
+    [Required, StringLength(80)] public string FullName { get; set; } = "";
+    [NotMapped] public string Role { get; set; } = Roles.Student; // for the Users page
 }
 
 public class Event
 {
     public int Id { get; set; }
-    public string Title { get; set; } = "";
-    public string Description { get; set; } = "";
-    public string? Requirements { get; set; }
+    [Required, StringLength(120)] public string Title { get; set; } = "";
+    [Required, StringLength(2000)] public string Description { get; set; } = "";
+    [StringLength(500)] public string? Requirements { get; set; }
     public int CategoryId { get; set; }
     public Category? Category { get; set; }
-    public string OrganizerId { get; set; } = "";
-    public string OrganizerName { get; set; } = "";
-    public string Venue { get; set; } = "";
+    [Required] public string OrganizerId { get; set; } = "";
+    public ApplicationUser? Organizer { get; set; }
+    [Required, StringLength(120)] public string Venue { get; set; } = "";
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
     public int Capacity { get; set; }
     public DateTime RegistrationDeadline { get; set; }
     public EventStatus Status { get; set; } = EventStatus.Draft;
 
-    // BACKEND: compute from EventRegistrations where Status == Confirmed (keep [NotMapped] or use a projection)
     [NotMapped] public int ConfirmedCount { get; set; }
     [NotMapped] public int SeatsLeft => Math.Max(0, Capacity - ConfirmedCount);
-    [NotMapped] public bool IsRegistrationOpen =>
+    [NotMapped]
+    public bool IsRegistrationOpen =>
         Status == EventStatus.Published && SeatsLeft > 0 && DateTime.Now <= RegistrationDeadline;
 }
 
@@ -61,12 +57,21 @@ public class EventRegistration
     public int Id { get; set; }
     public int EventId { get; set; }
     public Event? Event { get; set; }
-    public string StudentId { get; set; } = "";
-    public string StudentName { get; set; } = "";
-    public string StudentEmail { get; set; } = "";
+    [Required] public string StudentId { get; set; } = "";
+    public ApplicationUser? Student { get; set; }
     public DateTime RegistrationDate { get; set; } = DateTime.Now;
     public RegistrationStatus Status { get; set; } = RegistrationStatus.Confirmed;
-    public AttendanceStatus Attendance { get; set; } = AttendanceStatus.NotRecorded; // BACKEND: separate Attendance table
+    public Attendance? Attendance { get; set; }
+}
+
+public class Attendance
+{
+    public int Id { get; set; }
+    public int EventRegistrationId { get; set; }
+    public EventRegistration? EventRegistration { get; set; }
+    public AttendanceStatus AttendanceStatus { get; set; }
+    public DateTime RecordedAt { get; set; }
+    [Required] public string RecordedBy { get; set; } = "";
 }
 
 // ---------- View models (form inputs) ----------

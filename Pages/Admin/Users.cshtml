@@ -10,7 +10,7 @@
     @foreach (var u in Model.Users)
     {
         <tr>
-            <td>@u.FullName</td><td>@u.Email</td><td>@u.Phone</td>
+            <td>@u.FullName</td><td>@u.Email</td><td>@u.PhoneNumber</td>
             <td>
                 <form method="post" asp-page-handler="Role" class="d-flex gap-2">
                     <input type="hidden" name="id" value="@u.Id" />

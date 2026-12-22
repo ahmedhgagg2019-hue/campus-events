@@ -4,14 +4,7 @@
 
 	1. Open `CampusEvents.csproj`
 	2. Press **F5** (or **Ctrl+F5**).
-	3. Default accounts:
 	
-		| Role | Email | Password|
-		|---|---|---|
-		| Student | student@campus.edu | Student@123 |
-		| Organizer | org@campus.edu | Org@123 |
-		| Administrator | admin@campus.edu | Admin@123 |
-
 - Which pages each role can access:
 
 	| URL | Who |

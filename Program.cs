@@ -1,8 +1,15 @@
-using CampusEvents.Services;
+using CampusEvents.Data;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ---------------- Razor Pages + Authorization ----------------
+builder.Services.AddDbContext<AppDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+    .AddEntityFrameworkStores<AppDbContext>();
+
 builder.Services.AddRazorPages(options =>
 {
     // Hiding a link is NOT authorization, so we protect whole folders on the server.
@@ -18,20 +25,6 @@ builder.Services.AddAuthorization(o =>
     o.AddPolicy("OrganizerOrAdmin", p => p.RequireRole("Organizer", "Administrator"));
     o.AddPolicy("AdminOnly", p => p.RequireRole("Administrator"));
 });
-
-// BACKEND TODO: replace cookie auth with ASP.NET Core Identity (AddDefaultIdentity<ApplicationUser>().AddRoles<IdentityRole>()...)
-builder.Services.AddAuthentication("Cookies").AddCookie("Cookies", o =>
-{
-    o.LoginPath = "/Account/Login";
-    o.AccessDeniedPath = "/Account/AccessDenied";
-});
-
-// BACKEND TODO: replace FakeEventService with an EF Core implementation (EfEventService)
-// and register DbContext + connection string like in Lab 9.
-builder.Services.AddHttpContextAccessor();
-builder.Services.AddSingleton<FakeAccountService>();
-builder.Services.AddSingleton<IAccountService>(sp => sp.GetRequiredService<FakeAccountService>());
-builder.Services.AddSingleton<IEventService, FakeEventService>();
 
 var app = builder.Build();
 

@@ -13,7 +13,7 @@
         <span class="badge bg-primary mb-2">@Model.Event.Category?.Name</span>
         <partial name="_SeatsBadge" model="Model.Event" />
         <h1 class="h2 mt-2">@Model.Event.Title</h1>
-        <p class="text-muted">Organized by @Model.Event.OrganizerName</p>
+        <p class="text-muted">Organized by @Model.Event.Organizer?.FullName</p>
         <hr />
         <h2 class="h5">About this event</h2>
         <p style="white-space: pre-line">@Model.Event.Description</p>
