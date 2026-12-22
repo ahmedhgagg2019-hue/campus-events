@@ -7,8 +7,16 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(o =>
+    {
+        o.User.RequireUniqueEmail = true;
+        o.Password.RequireNonAlphanumeric = false;
+        o.Password.RequireUppercase = false;
+    })
     .AddEntityFrameworkStores<AppDbContext>();
+
+builder.Services.AddScoped<IEventService, EfEventService>();
+builder.Services.AddScoped<IAccountService, IdentityAccountService>();
 
 builder.Services.AddRazorPages(options =>
 {
@@ -27,6 +35,9 @@ builder.Services.AddAuthorization(o =>
 });
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+    await DbSeeder.SeedAsync(scope.ServiceProvider);
 
 if (!app.Environment.IsDevelopment())
 {

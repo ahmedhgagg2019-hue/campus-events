@@ -15,7 +15,7 @@ public class ProfileModel : PageModel
     {
         var u = await _accounts.GetUserAsync(User.UserId());
         if (u == null) return NotFound();
-        Email = u.Email;
+        Email = u.Email ?? "";
         Input = new ProfileInput { FullName = u.FullName, Phone = u.PhoneNumber };
         return Page();
     }

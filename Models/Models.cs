@@ -44,6 +44,7 @@ public class Event
     public int Capacity { get; set; }
     public DateTime RegistrationDeadline { get; set; }
     public EventStatus Status { get; set; } = EventStatus.Draft;
+    [Timestamp] public byte[]? RowVersion { get; set; }
 
     [NotMapped] public int ConfirmedCount { get; set; }
     [NotMapped] public int SeatsLeft => Math.Max(0, Capacity - ConfirmedCount);
